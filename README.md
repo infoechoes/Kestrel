@@ -12,4 +12,10 @@ Kestrel 是一个 build in public 的研究项目。
 
 主笔记：[docs/kestrel-research-note.md](docs/kestrel-research-note.md)
 
+公开路线图：[ROADMAP.md](ROADMAP.md)
+
+Benchmark 设计草案：[docs/benchmark-design.md](docs/benchmark-design.md)
+
+本地实验同步说明：[docs/local-lab-sync.md](docs/local-lab-sync.md)
+
 外部材料和来源说明放在 `docs/sources/`。这里的材料不默认视为事实库，只作为研究线索保存。
