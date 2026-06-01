@@ -9,4 +9,4 @@
 当前已存档的原始材料：
 
 - `originals/市场风险预警指标研究.docx`：Gemini 调研。
-- `originals/gpt-pro-critical-market-state-report.md`：GPT Pro deep research，主题是临界盘面、清算瀑布、多空双爆和预测市场异常结算。
+- `originals/deep-research-report.md`：GPT Pro deep research 原文，主题是临界盘面、清算瀑布、多空双爆和预测市场异常结算。
