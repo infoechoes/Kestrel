@@ -24,11 +24,26 @@
 GDELT 原油相关新闻 -> WTI CL=F 小时线 -> 新闻方向标签
 ```
 
+## 同步状态
+
+已同步到公开仓库：
+
+- `DEFINITION.md`
+- `PROBLEM_BRIEF.md`
+- `scripts/fetch_oil_price.py`
+
+不会同步：
+
+- `.venv/`
+- `data/wti_cl_1h.parquet`
+
 ## 为什么不直接推全部本地内容
 
 不推 `.venv/`：环境目录不应进入公开仓库。
 
 不推 `data/wti_cl_1h.parquet`：这是可再生数据文件，公开仓库应保存抓取脚本、字段说明和来源说明，而不是先上传本地数据快照。
+
+`scripts/fetch_oil_price.py` 需要本地安装 `yfinance`、`pandas` 和 `pyarrow` 才能重跑。
 
 暂不把原油设为公开 v0 主线：原油期货有收盘、周末、跳空和合约连续性问题。对于学习型 benchmark，BTC 的 24/7 数据更适合先跑通闭环。
 

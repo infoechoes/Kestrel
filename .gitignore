@@ -1,0 +1,22 @@
+.DS_Store
+
+# Local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+
+# Generated or downloaded datasets
+data/
+*.parquet
+*.feather
+*.arrow
+*.duckdb
+*.sqlite
+*.db
