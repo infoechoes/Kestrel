@@ -64,6 +64,14 @@ Gemini 的《市场风险预警指标研究》提供了一个有用的研究线�
 
 也要小心事后漂亮指标。简单历史波动率可能在灾害前很低，因为低波动会诱导加杠杆；社交情绪往往太慢，只能解释灾害发生后大家如何反应；未过滤的 top-of-book imbalance 在高频噪声和闪崩过程中会失真。Kestrel 需要靠时间外历史回放，而不是靠一次 post-mortem 采纳指标。
 
+GPT Pro 的 deep research 把这条线推进到更可执行的一层。它最重要的补充是：临界盘面几乎不能靠单指标判断，真正有价值的是复合状态。OI 扩张、累计 funding、perp basis 偏离、盘口深度下降、冲击成本上升、跨交易所价差扩大、清算热区向现价靠近，这些变量同时出现时，预警价值才明显上升。单独的成交量、单独的 realized volatility、单独的 funding 绝对值，都很容易在实时里产生高误报。
+
+这份报告还补了几个工程上很容易踩坑的点。公开 liquidation 数据不能当全量真值，有些交易所只推快照或部分强平记录，所以它更像下界和告警触发器。funding rate 也不能跨交易所直接比较，因为结算频率、cap、clamp 和计算方式都不一样，必须先换算成统一周期，再做资产内和交易所内的分位数标准化。OI、funding、depth、liquidation、basis 的采样频率也不同，所有东西都要落到一个主时钟上，最好先用 1 分钟主时钟，底层保留 tick、100ms 或 1s 的订单簿细节。
+
+预测市场也需要单独处理。高流动性不必然意味着高效率，尾盘尤其脆弱。真正值得采集的不是“最后价格有没有跳”，而是接近 resolution 时，推动价格到 0.95 或 0.05 所需资本是否急剧变小，YES/NO 双边深度是否失衡，spread 是否变宽，resolution rule 或 oracle 路径是否让结算变得更容易产生争议。这个角度让预测市场从“概率市场”变成了另一种 order book fragility 问题。
+
+这份 GPT Pro 报告里的来源标记是 deep research 内部格式，不能直接当正式引用。它的用法和 Gemini 报告一样：先保存为研究材料，后面逐条核验论文、交易所文档和数据定义。它给 Kestrel 的真正价值，不在于某个阈值，而在于把最小实验压成一个明确方向：先做 BTC/ETH/SOL，统一 1 分钟主时钟，采集 OI、funding、basis、mark/index、L2 depth、slippage、cross-exchange dispersion、liquidation proxy，然后用 walk-forward replay 检验复合脆弱状态。
+
 ---
 
 黑天鹅预测本身有原理边界。用过去预测未来，依赖一个前提：未来和过去共享某种稳定结构。时间序列模型、机器学习模型、回归模型，本质上都在利用这个前提。黑天鹅最麻烦的地方，正好在于它经常来自分布外的新组合、制度变化、反馈回路、隐藏杠杆、未知依赖关系或人类行为突然协调。历史数据里没有足够相似的样本，模型就没有可学习的稳定映射。它可能给出一个漂亮的外推，但那只是把旧世界延长了一点。
@@ -82,6 +90,8 @@ Gemini 的《市场风险预警指标研究》提供了一个有用的研究线�
 
 第一阶段的目标也因此很清楚：先选一个标的，把新闻切片、事件簇、标签、异常收益、pre-move、盘面脆弱性、样本权重和滚动回测跑通。只有当简单 baseline 出现可重复信号时，再考虑微调 BERT、MiniLM 或 FinBERT。模型先靠后，标签和评估先站稳。
 
+如果要把第一版实验再压缩一点，可以先只做“风险窗口识别”。输入是过去一段时间的市场结构状态，输出是未来 1 天、3 天、7 天是否进入极端风险窗口。新闻切片先作为辅助解释层，不急着进入模型主体。这样 Kestrel 的第一块地基会更稳：先确认盘面脆弱性有没有可回放信号，再把新闻 novelty 和事件簇接进去。
+
 ---
 
 相关研究线索先留在这里，后面逐条核验：
@@ -93,4 +103,3 @@ Gemini 的《市场风险预警指标研究》提供了一个有用的研究线�
 - Lazer et al., 2014: [The Parable of Google Flu](https://dash.harvard.edu/entities/publication/73120378-c3eb-6bd4-e053-0100007fdf3b)
 - King & Zeng, 2001: [Logistic Regression in Rare Events Data](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1083726)
 - OECD: [Strategic Foresight / Horizon Scanning](https://www.oecd.org/en/about/programmes/strategic-foresight.html)
-
